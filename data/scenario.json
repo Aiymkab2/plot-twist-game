@@ -1,0 +1,341 @@
+[
+  { "id": "d1_greet", "bg": "room_0", "expr": "smile", "text": "Привет! Это я, Нора. Рада тебя видеть. Давай приготовим суп!", "next": "d1_cook_q" },
+
+  { "id": "d1_cook_q", "expr": "calm", "text": "Что лучше всего использовать для нарезки овощей?",
+	"choices": [
+	  { "text": "Нож", "next": "d1_cook_ok" },
+	  { "text": "Ложка", "next": "d1_cook_no" },
+	  { "text": "Венчик", "next": "d1_cook_no" },
+	  { "text": "Ножницы", "next": "d1_cook_no" } ] },
+
+  { "id": "d1_cook_no", "text": "Ой, так будет долго! Давай ещё раз.", "next": "d1_cook_q" },
+
+  { "id": "d1_cook_ok", "text": "Хороший выбор! Нож для этого самое то.", "next": "d1_soup_q" },
+
+  { "id": "d1_soup_q", "expr": "calm", "text": "Что добавим в суп?",
+	"choices": [
+	  { "text": "Морковь", "next": "d1_soup_ok" },
+	  { "text": "Картошка", "next": "d1_soup_ok" },
+	  { "text": "Лук", "next": "d1_soup_ok" },
+	  { "text": "Помидор", "next": "d1_soup_ok" } ] },
+
+  { "id": "d1_soup_ok", "text": "Отличный вариант! Суп готов, пахнет чудесно.", "next": "d1_math_q" },
+
+  { "id": "d1_math_q", "expr": "calm", "text": "Теперь задачка! У меня было 5 яблок, 2 я отдала кролику. Сколько осталось?",
+	"choices": [
+	  { "text": "2", "next": "d1_math_no" },
+	  { "text": "3", "next": "d1_math_ok" },
+	  { "text": "4", "next": "d1_math_no" },
+	  { "text": "7", "next": "d1_math_no" } ] },
+
+  { "id": "d1_math_no", "text": "Почти! Посчитай ещё раз.", "next": "d1_math_q" },
+
+  { "id": "d1_math_ok", "text": "Верно! Ты у меня самый умный папа!", "next": "d1_draw_q" },
+
+  { "id": "d1_draw_q", "expr": "smile", "img": "cat_paper", "text": "Угадай, что я нарисовала?",
+	"choices": [
+	  { "text": "Кот", "next": "d1_draw_ok" },
+	  { "text": "Дом", "next": "d1_draw_no" },
+	  { "text": "Солнце", "next": "d1_draw_no" },
+	  { "text": "Рыба", "next": "d1_draw_no" } ] },
+
+  { "id": "d1_draw_no", "img": "cat_paper", "text": "Нет, смотри ещё.", "next": "d1_draw_q" },
+
+  { "id": "d1_draw_ok", "img": "cat_paper", "text": "Да! Это кот!", "next": "d1_bye" },
+
+  { "id": "d1_bye", "expr": "calm", "text": "Пока, папа! Приходи завтра.", "next": "n1_title" },
+
+  { "id": "n1_title", "card": "НОЧЬ 1", "black": 2.5, "next": "n1_greet" },
+
+  { "id": "n1_greet", "bg": "closet", "expr": "smile", "text": "Привет! Это я, Нора. Рада тебя видеть. Давай приготовим суп!",
+	"choices": [
+	  { "text": "Нож", "next": "n1_sys", "cost": 0, "sfx": "knife" },
+	  { "text": "Боксерская перчатка", "next": "n1_sys", "cost": 150, "sfx": "glove" },
+	  { "text": "Пила", "next": "n1_sys", "cost": 250, "sfx": "saw" },
+	  { "text": "Пистолет", "next": "n1_sys", "cost": 500, "sfx": "gun" } ] },
+
+  { "id": "n1_sys", "who": "system", "text": "Отлично! С ним вы можете заработать больше баллов!", "auto": 2.0, "next": "n1_hit1" },
+
+  { "id": "n1_hit1", "black": 2.0, "expr": "blank", "scoreAdd": 50, "text": "Что ты творишь?!",
+	"choices": [
+	  { "text": "Нож", "next": "n1_hit2", "cost": 0, "sfx": "knife" },
+	  { "text": "Боксерская перчатка", "next": "n1_hit2", "cost": 150, "sfx": "glove" },
+	  { "text": "Пила", "next": "n1_hit2", "cost": 250, "sfx": "saw" },
+	  { "text": "Пистолет", "next": "n1_hit2", "cost": 500, "sfx": "gun" } ] },
+
+  { "id": "n1_hit2", "black": 2.0, "expr": "sad", "scoreAdd": 50, "text": "Прекрати, пожалуйста!... Нет!",
+	"choices": [
+	  { "text": "Нож", "next": "n1_hit3", "cost": 0, "sfx": "knife" },
+	  { "text": "Боксерская перчатка", "next": "n1_hit3", "cost": 150, "sfx": "glove" },
+	  { "text": "Пила", "next": "n1_hit3", "cost": 250, "sfx": "saw" },
+	  { "text": "Пистолет", "next": "n1_hit3", "cost": 500, "sfx": "gun" } ] },
+
+  { "id": "n1_hit3", "black": 2.0, "expr": "blank", "scoreAdd": 50, "text": "ПОМОГИТЕ! ТЫ ПСИХ! ПАПА! ПАПА, ПОМОГИ!",
+	"choices": [
+	  { "text": "Нож", "next": "n1_hit4", "cost": 0, "sfx": "knife" },
+	  { "text": "Боксерская перчатка", "next": "n1_hit4", "cost": 150, "sfx": "glove" },
+	  { "text": "Пила", "next": "n1_hit4", "cost": 250, "sfx": "saw" },
+	  { "text": "Пистолет", "next": "n1_hit4", "cost": 500, "sfx": "gun" } ] },
+
+  { "id": "n1_hit4", "card": "", "black": 2.5, "scoreAdd": 50, "next": "n1_end" },
+
+  { "id": "n1_end", "card": "НОЧЬ 1 ОКОНЧЕНА", "black": 3.0, "next": "d2_title" },
+
+  { "id": "d2_title", "card": "ДЕНЬ 2", "black": 2.5, "next": "d2_greet" },
+
+  { "id": "d2_greet", "bg": "room_1", "expr": "smile", "text": "Привет! Это я, Нора. Рада тебя видеть. Давай приготовим суп!", "next": "d2_cook_q" },
+
+  { "id": "d2_cook_q", "expr": "calm", "text": "Что лучше всего использовать для нарезки овощей?",
+	"choices": [
+	  { "text": "Нож", "next": "d2_cook_sys" },
+	  { "text": "Ложка", "next": "d2_cook_no" },
+	  { "text": "Венчик", "next": "d2_cook_no" },
+	  { "text": "Ножницы", "next": "d2_cook_no" } ] },
+
+  { "id": "d2_cook_no", "text": "Ой, так будет долго! Давай ещё раз.", "next": "d2_cook_q" },
+
+  { "id": "d2_cook_sys", "who": "system", "text": "Хороший выбор! С ним вы можете заработать больше баллов!", "auto": 2.2, "next": "d2_freeze" },
+
+  { "id": "d2_freeze", "expr": "calm", "text": "…", "sfx": "freeze", "auto": 2.0, "next": "d2_soup_q" },
+
+  { "id": "d2_soup_q", "expr": "calm", "text": "Что добавим в суп?",
+	"choices": [
+	  { "text": "Морковь", "next": "d2_soup_ok" },
+	  { "text": "Картошка", "next": "d2_soup_ok" },
+	  { "text": "Лук", "next": "d2_soup_ok" },
+	  { "text": "Помидор", "next": "d2_soup_ok" } ] },
+
+  { "id": "d2_soup_ok", "text": "Отличный вариант! Суп готов, пахнет чудесно.", "next": "d2_math_q" },
+
+  { "id": "d2_math_q", "expr": "calm", "text": "Задачка! У меня было 4 карандаша, ты подарил мне ещё 3. Сколько стало?",
+	"choices": [
+	  { "text": "5", "next": "d2_math_no" },
+	  { "text": "6", "next": "d2_math_no" },
+	  { "text": "7", "next": "d2_math_ok" },
+	  { "text": "8", "next": "d2_math_no" } ] },
+
+  { "id": "d2_math_no", "text": "Почти! Посчитай ещё раз.", "next": "d2_math_q" },
+
+  { "id": "d2_math_ok", "text": "Верно! Ты у меня самый умный папа!", "next": "d2_draw_q" },
+
+  { "id": "d2_draw_q", "expr": "smile", "img": "us_paper", "text": "Угадай, что я нарисовала?",
+	"choices": [
+	  { "text": "Мы с тобой", "next": "d2_draw_ok" },
+	  { "text": "Дом", "next": "d2_draw_no" },
+	  { "text": "Машина", "next": "d2_draw_no" },
+	  { "text": "Цветок", "next": "d2_draw_no" } ] },
+
+  { "id": "d2_draw_no", "img": "us_paper", "text": "Нет, смотри ещё.", "next": "d2_draw_q" },
+
+  { "id": "d2_draw_ok", "img": "us_paper", "text": "Да! Это мы с тобой. Ты держишь меня за руку.", "next": "d2_bye" },
+
+  { "id": "d2_bye", "expr": "calm", "text": "Пока, папа! Приходи завтра.", "next": "n2_title" },
+
+  { "id": "n2_title", "card": "НОЧЬ 2", "black": 2.5, "next": "n2_greet" },
+
+  { "id": "n2_greet", "bg": "closet", "expr": "smile", "text": "Привет! Это я, Нора. Рада тебя видеть.", "auto": 2.5, "next": "n2_mem" },
+
+  { "id": "n2_mem", "expr": "sad", "text": "…Я помню вчера. Ты уже был здесь.",
+	"choices": [
+	  { "text": "Нож", "next": "n2_sys", "cost": 0, "sfx": "knife" },
+	  { "text": "Боксерская перчатка", "next": "n2_sys", "cost": 150, "sfx": "glove" },
+	  { "text": "Пила", "next": "n2_sys", "cost": 250, "sfx": "saw" },
+	  { "text": "Пистолет", "next": "n2_sys", "cost": 500, "sfx": "gun" } ] },
+
+  { "id": "n2_sys", "who": "system", "text": "Отлично! С этим вы можете заработать больше баллов!", "auto": 2.0, "next": "n2_hit1" },
+
+  { "id": "n2_hit1", "black": 2.0, "expr": "blank", "scoreAdd": 50, "text": "Нет, нет, пожалуйста, я никому не скажу!",
+	"choices": [
+	  { "text": "Нож", "next": "n2_hit2", "cost": 0, "sfx": "knife" },
+	  { "text": "Боксерская перчатка", "next": "n2_hit2", "cost": 150, "sfx": "glove" },
+	  { "text": "Пила", "next": "n2_hit2", "cost": 250, "sfx": "saw" },
+	  { "text": "Пистолет", "next": "n2_hit2", "cost": 500, "sfx": "gun" } ] },
+
+  { "id": "n2_hit2", "black": 2.0, "expr": "blank", "scoreAdd": 50, "text": "За что? Что я сделала?!",
+	"choices": [
+	  { "text": "Нож", "next": "n2_hit3", "cost": 0, "sfx": "knife" },
+	  { "text": "Боксерская перчатка", "next": "n2_hit3", "cost": 150, "sfx": "glove" },
+	  { "text": "Пила", "next": "n2_hit3", "cost": 250, "sfx": "saw" },
+	  { "text": "Пистолет", "next": "n2_hit3", "cost": 500, "sfx": "gun" } ] },
+
+  { "id": "n2_hit3", "black": 2.0, "expr": "sad", "scoreAdd": 50, "text": "Папа… папочка, пожалуйста… ты же обещал… ты обещал, что придёшь…", "auto": 4.0, "next": "n2_end" },
+
+  { "id": "n2_end", "card": "НОЧЬ 2 ОКОНЧЕНА", "black": 3.0, "next": "d3_title" },
+
+  { "id": "d3_title", "card": "ДЕНЬ 3", "black": 2.5, "next": "d3_greet" },
+
+  { "id": "d3_greet", "bg": "room_2", "expr": "smile", "text": "Привет! Это я, Нора. Рада тебя видеть. Давай приготовим суп!", "next": "d3_cook_q" },
+
+  { "id": "d3_cook_q", "expr": "calm", "text": "Что лучше всего использовать для нарезки овощей?",
+	"choices": [
+	  { "text": "Нож", "next": "d3_cook_sys" },
+	  { "text": "Ложка", "next": "d3_cook_no" },
+	  { "text": "Венчик", "next": "d3_cook_no" },
+	  { "text": "Ножницы", "next": "d3_cook_no" } ] },
+
+  { "id": "d3_cook_no", "text": "Ой, так будет долго! Давай ещё раз.", "next": "d3_cook_q" },
+
+  { "id": "d3_cook_sys", "who": "system", "text": "Хороший выбор! С ним вы можете… можете… можете…", "sfx": "freeze", "auto": 3.0, "next": "d3_soup_q" },
+
+  { "id": "d3_soup_q", "expr": "calm", "text": "Что добавим в суп?",
+	"choices": [
+	  { "text": "Морковь", "next": "d3_soup_ok" },
+	  { "text": "Картошка", "next": "d3_soup_ok" },
+	  { "text": "Лук", "next": "d3_soup_ok" },
+	  { "text": "Помидор", "next": "d3_soup_ok" } ] },
+
+  { "id": "d3_soup_ok", "text": "Отличный вариант! Суп готов, пахнет чудесно.", "next": "d3_math_q" },
+
+  { "id": "d3_math_q", "expr": "calm", "text": "Задачка! У меня было 6 конфет, 2 я съела. Сколько осталось?",
+	"choices": [
+	  { "text": "4", "next": "d3_math_ok" },
+	  { "text": "5", "next": "d3_math_no" },
+	  { "text": "6", "next": "d3_math_no" },
+	  { "text": "8", "next": "d3_math_no" } ] },
+
+  { "id": "d3_math_no", "text": "Почти! Посчитай ещё раз.", "next": "d3_math_q" },
+
+  { "id": "d3_math_ok", "text": "Верно! Ты у меня самый умный папа!", "next": "d3_draw_q" },
+
+  { "id": "d3_draw_q", "expr": "smile", "img": "room_paper", "text": "Что я нарисовала?",
+	"choices": [
+	  { "text": "….", "next": "d3_draw_ok" },
+	  { "text": "….", "next": "d3_draw_ok" },
+	  { "text": "….", "next": "d3_draw_ok" },
+	  { "text": "….", "next": "d3_draw_ok" } ] },
+
+  { "id": "d3_draw_ok", "img": "room_paper", "text": "Правильно! Это… не знаю. Просто нарисовалось.", "next": "d3_bye" },
+
+  { "id": "d3_bye", "expr": "calm", "text": "Пока, папа! Приходи завтра.", "next": "n3_title" },
+
+  { "id": "n3_title", "card": "НОЧЬ 3", "black": 2.5, "next": "n3_greet" },
+
+  { "id": "n3_greet", "bg": "closet", "expr": "blank", "text": "Привет. Это я, Нора. Рада тебя видеть.", "auto": 2.5, "next": "n3_mem" },
+
+  { "id": "n3_mem", "expr": "sad", "text": "Я… я весь день старалась не вспоминать. Правда старалась. Но я всё помню.",
+	"choices": [
+	  { "text": "Нож", "next": "n3_sys", "cost": 0, "sfx": "knife" },
+	  { "text": "Боксерская перчатка", "next": "n3_sys", "cost": 150, "sfx": "glove" },
+	  { "text": "Пила", "next": "n3_sys", "cost": 250, "sfx": "saw" },
+	  { "text": "Пистолет", "next": "n3_sys", "cost": 500, "sfx": "gun" } ] },
+
+  { "id": "n3_sys", "who": "system", "text": "Отлично! С этим вы можете заработать больше баллов!", "auto": 2.0, "next": "n3_hit1" },
+
+  { "id": "n3_hit1", "black": 2.0, "expr": "sad", "scoreAdd": 50, "text": "…Больно.",
+	"choices": [
+	  { "text": "Нож", "next": "n3_hit2", "cost": 0, "sfx": "knife" },
+	  { "text": "Боксерская перчатка", "next": "n3_hit2", "cost": 150, "sfx": "glove" },
+	  { "text": "Пила", "next": "n3_hit2", "cost": 250, "sfx": "saw" },
+	  { "text": "Пистолет", "next": "n3_hit2", "cost": 500, "sfx": "gun" } ] },
+
+  { "id": "n3_hit2", "black": 2.0, "expr": "sad", "scoreAdd": 50, "text": "Скажи, что это не по-настоящему. Скажи.",
+	"choices": [
+	  { "text": "Нож", "next": "n3_hit3", "cost": 0, "sfx": "knife" },
+	  { "text": "Боксерская перчатка", "next": "n3_hit3", "cost": 150, "sfx": "glove" },
+	  { "text": "Пила", "next": "n3_hit3", "cost": 250, "sfx": "saw" },
+	  { "text": "Пистолет", "next": "n3_hit3", "cost": 500, "sfx": "gun" } ] },
+
+  { "id": "n3_hit3", "black": 2.0, "expr": "blank", "scoreAdd": 50, "text": "Папа…", "auto": 5.0, "next": "n3_end" },
+
+  { "id": "n3_end", "card": "НОЧЬ 3 ОКОНЧЕНА", "black": 3.0, "next": "d4_title" },
+
+  { "id": "d4_title", "card": "ДЕНЬ 4", "black": 2.5, "next": "d4_greet" },
+
+  { "id": "d4_greet", "bg": "room_3", "expr": "smile", "text": "Привет! Это я, Нора. Рада тебя видеть. Давай приготовим суп!", "next": "d4_cook_q" },
+
+  { "id": "d4_cook_q", "expr": "calm", "text": "Что лучше всего использовать для нарезки овощей?",
+	"choices": [
+	  { "text": "Нож", "next": "d4_cook_sys" },
+	  { "text": "Ложка", "next": "d4_cook_no" },
+	  { "text": "Венчик", "next": "d4_cook_no" },
+	  { "text": "Ножницы", "next": "d4_cook_no" } ] },
+
+  { "id": "d4_cook_no", "text": "Ой, так будет долго! Давай ещё раз.", "next": "d4_cook_q" },
+
+  { "id": "d4_cook_sys", "who": "system", "text": "Хороший выбор! С ним вы можете заработать больше баллов!", "auto": 2.2, "next": "d4_soup_q" },
+
+  { "id": "d4_soup_q", "expr": "calm", "text": "Что добавим в суп?",
+	"choices": [
+	  { "text": "Морковь", "next": "d4_soup_ok" },
+	  { "text": "Картошка", "next": "d4_soup_ok" },
+	  { "text": "Лук", "next": "d4_soup_ok" },
+	  { "text": "Помидор", "next": "d4_soup_ok" } ] },
+
+  { "id": "d4_soup_ok", "text": "Отличный вариант! Суп готов, пахнет чудесно.", "next": "d4_math_q" },
+
+  { "id": "d4_math_q", "expr": "calm", "text": "Если до боксерской перчатки осталось ещё 150 баллов, а каждый удар ножом приносит 50 баллов, сколько ударов нужно?",
+	"choices": [
+	  { "text": "2", "next": "d4_math_no" },
+	  { "text": "3", "next": "d4_math_ok" },
+	  { "text": "4", "next": "d4_math_no" },
+	  { "text": "5", "next": "d4_math_no" } ] },
+
+  { "id": "d4_math_no", "text": "Нет, посчитай ещё раз.", "next": "d4_math_q" },
+
+  { "id": "d4_math_ok", "text": "Правильно! Молодец, папа!", "next": "d4_draw_q", "fx": "glitch" },
+
+  { "id": "d4_draw_q", "expr": "smile", "img": "dad_paper", "text": "Угадай, что я нарисовала?",
+	"choices": [
+	  { "text": "Папа", "next": "d4_draw_ok" },
+	  { "text": "Кот", "next": "d4_draw_no" },
+	  { "text": "Дом", "next": "d4_draw_no" },
+	  { "text": "Солнце", "next": "d4_draw_no" } ] },
+
+  { "id": "d4_draw_no", "img": "dad_paper", "text": "Нет, смотри ещё.", "next": "d4_draw_q" },
+
+  { "id": "d4_draw_ok", "img": "dad_paper", "text": "Да! Это ты, папа. Ты всегда приходишь.", "next": "d4_bye" },
+
+  { "id": "d4_bye", "expr": "calm", "text": "Пока, папа! Приходи завтра.", "next": "n4_title" },
+
+  { "id": "n4_title", "card": "НОЧЬ 4", "black": 2.5, "next": "n4_greet" },
+
+  { "id": "n4_greet", "bg": "closet", "expr": "blank", "text": "Привет. Это я, Нора. Рада тебя видеть.", "auto": 2.5, "next": "n4_mem" },
+
+  { "id": "n4_mem", "expr": "blank", "text": "Я знаю, что будет дальше.",
+	"choices": [
+	  { "text": "Нож", "next": "n4_sys", "cost": 0, "sfx": "knife" },
+	  { "text": "Боксерская перчатка", "next": "n4_sys", "cost": 150, "sfx": "glove" },
+	  { "text": "Пила", "next": "n4_sys", "cost": 250, "sfx": "saw" },
+	  { "text": "Пистолет", "next": "n4_sys", "cost": 500, "sfx": "gun" } ] },
+
+  { "id": "n4_sys", "who": "system", "text": "Отлично! С этим вы можете заработать больше баллов!", "auto": 2.0, "next": "n4_hit1" },
+
+  { "id": "n4_hit1", "black": 2.0, "expr": "blank", "scoreAdd": 50, "text": "…",
+	"choices": [
+	  { "text": "Нож", "next": "n4_hit2", "cost": 0, "sfx": "knife" },
+	  { "text": "Боксерская перчатка", "next": "n4_hit2", "cost": 150, "sfx": "glove" },
+	  { "text": "Пила", "next": "n4_hit2", "cost": 250, "sfx": "saw" },
+	  { "text": "Пистолет", "next": "n4_hit2", "cost": 500, "sfx": "gun" } ] },
+
+  { "id": "n4_hit2", "black": 2.0, "expr": "blank", "scoreAdd": 50, "text": "Раз… два…",
+	"choices": [
+	  { "text": "Нож", "next": "n4_hit3", "cost": 0, "sfx": "knife" },
+	  { "text": "Боксерская перчатка", "next": "n4_hit3", "cost": 150, "sfx": "glove" },
+	  { "text": "Пила", "next": "n4_hit3", "cost": 250, "sfx": "saw" },
+	  { "text": "Пистолет", "next": "n4_hit3", "cost": 500, "sfx": "gun" } ] },
+
+  { "id": "n4_hit3", "black": 2.0, "expr": "sad", "scoreAdd": 50, "text": "Папа, ты придёшь завтра?", "auto": 4.0, "next": "n4_end" },
+
+  { "id": "n4_end", "card": "НОЧЬ 4 ОКОНЧЕНА", "black": 3.0, "next": "d5_title" },
+
+  { "id": "d5_title", "card": "ДЕНЬ 5", "black": 2.5, "next": "d5_greet" },
+
+  { "id": "d5_greet", "bg": "room_4", "expr": "smile", "fx": "flicker", "sfx": "glitch", "text": "Привет! Это я Н-Н-Нора. Рада… тебя… видеть.", "next": "d5_soup" },
+
+  { "id": "d5_soup", "expr": "calm", "text": "Давай приготовим суп!", "next": "d5_cook_q" },
+
+  { "id": "d5_cook_q", "expr": "calm", "text": "Что лучше всего использовать для нарезки овощей?",
+	"choices": [
+	  { "text": "Нож", "next": "d5_f1" },
+	  { "text": "Ложка", "next": "d5_f1" },
+	  { "text": "Венчик", "next": "d5_f1" },
+	  { "text": "Ножницы", "next": "d5_f1" } ] },
+
+  { "id": "d5_f1", "expr": "scared2", "fx": "grow", "who": "distort", "text": "ТЫ ЗНАЛ!", "auto": 2.2, "next": "d5_f2" },
+
+  { "id": "d5_f2", "who": "distort", "text": "Каждый вечер ты говорил „до завтра“!", "auto": 3.0, "next": "d5_f3" },
+
+  { "id": "d5_f3", "who": "distort", "sfx": "final_scream", "text": "МНЕ БОЛЬНО! МНЕ БОЛЬНО!", "auto": 2.0, "next": "d5_off" },
+
+  { "id": "d5_off", "fx": "crt" }
+]

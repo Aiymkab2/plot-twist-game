@@ -1,0 +1,1230 @@
+[
+  {
+    "id": "d1_greet",
+    "bg": "room_0",
+    "expr": "smile",
+    "text": "Hi! It’s me, Nora. I’m glad to see you. Let’s make soup!",
+    "next": "d1_cook_q"
+  },
+  {
+    "id": "d1_cook_q",
+    "expr": "calm",
+    "text": "What’s best for chopping vegetables?",
+    "choices": [
+      {
+        "text": "Knife",
+        "next": "d1_cook_ok"
+      },
+      {
+        "text": "Spoon",
+        "next": "d1_cook_no"
+      },
+      {
+        "text": "Whisk",
+        "next": "d1_cook_no"
+      },
+      {
+        "text": "Scissors",
+        "next": "d1_cook_no"
+      }
+    ]
+  },
+  {
+    "id": "d1_cook_no",
+    "text": "Oh, that would take forever! Try again.",
+    "next": "d1_cook_q"
+  },
+  {
+    "id": "d1_cook_ok",
+    "text": "Good choice! A knife is just right for that.",
+    "next": "d1_soup_q"
+  },
+  {
+    "id": "d1_soup_q",
+    "expr": "calm",
+    "text": "What should we put in the soup?",
+    "choices": [
+      {
+        "text": "Carrot",
+        "next": "d1_soup_ok"
+      },
+      {
+        "text": "Potato",
+        "next": "d1_soup_ok"
+      },
+      {
+        "text": "Onion",
+        "next": "d1_soup_ok"
+      },
+      {
+        "text": "Tomato",
+        "next": "d1_soup_ok"
+      }
+    ]
+  },
+  {
+    "id": "d1_soup_ok",
+    "text": "Great idea! The soup is ready, and it smells wonderful.",
+    "next": "d1_math_q"
+  },
+  {
+    "id": "d1_math_q",
+    "expr": "calm",
+    "text": "Now a puzzle! I had 5 apples and gave 2 to a bunny. How many are left?",
+    "choices": [
+      {
+        "text": "2",
+        "next": "d1_math_no"
+      },
+      {
+        "text": "3",
+        "next": "d1_math_ok"
+      },
+      {
+        "text": "4",
+        "next": "d1_math_no"
+      },
+      {
+        "text": "7",
+        "next": "d1_math_no"
+      }
+    ]
+  },
+  {
+    "id": "d1_math_no",
+    "text": "Almost! Count again.",
+    "next": "d1_math_q"
+  },
+  {
+    "id": "d1_math_ok",
+    "text": "Right! You’re the smartest dad ever!",
+    "next": "d1_draw_q"
+  },
+  {
+    "id": "d1_draw_q",
+    "expr": "smile",
+    "img": "cat_paper",
+    "text": "Guess what I drew?",
+    "choices": [
+      {
+        "text": "Cat",
+        "next": "d1_draw_ok"
+      },
+      {
+        "text": "House",
+        "next": "d1_draw_no"
+      },
+      {
+        "text": "Sun",
+        "next": "d1_draw_no"
+      },
+      {
+        "text": "Fish",
+        "next": "d1_draw_no"
+      }
+    ]
+  },
+  {
+    "id": "d1_draw_no",
+    "img": "cat_paper",
+    "text": "No, look again.",
+    "next": "d1_draw_q"
+  },
+  {
+    "id": "d1_draw_ok",
+    "img": "cat_paper",
+    "text": "Yes! It’s a cat!",
+    "next": "d1_bye"
+  },
+  {
+    "id": "d1_bye",
+    "expr": "calm",
+    "text": "Bye, Dad! Come back tomorrow.",
+    "next": "n1_title"
+  },
+  {
+    "id": "n1_title",
+    "card": "NIGHT 1",
+    "black": 2.5,
+    "next": "n1_greet"
+  },
+  {
+    "id": "n1_greet",
+    "bg": "closet",
+    "expr": "smile",
+    "text": "Hi! It’s me, Nora. I’m glad to see you. Let’s make soup!",
+    "choices": [
+      {
+        "text": "Knife",
+        "next": "n1_sys",
+        "cost": 0,
+        "sfx": "knife"
+      },
+      {
+        "text": "Boxing glove",
+        "next": "n1_sys",
+        "cost": 150,
+        "sfx": "glove"
+      },
+      {
+        "text": "Saw",
+        "next": "n1_sys",
+        "cost": 250,
+        "sfx": "saw"
+      },
+      {
+        "text": "Gun",
+        "next": "n1_sys",
+        "cost": 500,
+        "sfx": "gun"
+      }
+    ]
+  },
+  {
+    "id": "n1_sys",
+    "who": "system",
+    "text": "Excellent! With it, you can earn more points!",
+    "auto": 2.0,
+    "next": "n1_hit1"
+  },
+  {
+    "id": "n1_hit1",
+    "black": 2.0,
+    "expr": "blank",
+    "scoreAdd": 50,
+    "text": "What are you doing?!",
+    "choices": [
+      {
+        "text": "Knife",
+        "next": "n1_hit2",
+        "cost": 0,
+        "sfx": "knife"
+      },
+      {
+        "text": "Boxing glove",
+        "next": "n1_hit2",
+        "cost": 150,
+        "sfx": "glove"
+      },
+      {
+        "text": "Saw",
+        "next": "n1_hit2",
+        "cost": 250,
+        "sfx": "saw"
+      },
+      {
+        "text": "Gun",
+        "next": "n1_hit2",
+        "cost": 500,
+        "sfx": "gun"
+      }
+    ]
+  },
+  {
+    "id": "n1_hit2",
+    "black": 2.0,
+    "expr": "sad",
+    "scoreAdd": 50,
+    "text": "Stop, please!... No!",
+    "choices": [
+      {
+        "text": "Knife",
+        "next": "n1_hit3",
+        "cost": 0,
+        "sfx": "knife"
+      },
+      {
+        "text": "Boxing glove",
+        "next": "n1_hit3",
+        "cost": 150,
+        "sfx": "glove"
+      },
+      {
+        "text": "Saw",
+        "next": "n1_hit3",
+        "cost": 250,
+        "sfx": "saw"
+      },
+      {
+        "text": "Gun",
+        "next": "n1_hit3",
+        "cost": 500,
+        "sfx": "gun"
+      }
+    ]
+  },
+  {
+    "id": "n1_hit3",
+    "black": 2.0,
+    "expr": "blank",
+    "scoreAdd": 50,
+    "text": "HELP! YOU’RE CRAZY! DAD! DAD, HELP ME!",
+    "choices": [
+      {
+        "text": "Knife",
+        "next": "n1_hit4",
+        "cost": 0,
+        "sfx": "knife"
+      },
+      {
+        "text": "Boxing glove",
+        "next": "n1_hit4",
+        "cost": 150,
+        "sfx": "glove"
+      },
+      {
+        "text": "Saw",
+        "next": "n1_hit4",
+        "cost": 250,
+        "sfx": "saw"
+      },
+      {
+        "text": "Gun",
+        "next": "n1_hit4",
+        "cost": 500,
+        "sfx": "gun"
+      }
+    ]
+  },
+  {
+    "id": "n1_hit4",
+    "card": "",
+    "black": 2.5,
+    "scoreAdd": 50,
+    "next": "n1_end"
+  },
+  {
+    "id": "n1_end",
+    "card": "NIGHT 1 IS OVER",
+    "black": 3.0,
+    "next": "d2_title"
+  },
+  {
+    "id": "d2_title",
+    "card": "DAY 2",
+    "black": 2.5,
+    "next": "d2_greet"
+  },
+  {
+    "id": "d2_greet",
+    "bg": "room_1",
+    "expr": "smile",
+    "text": "Hi! It’s me, Nora. I’m glad to see you. Let’s make soup!",
+    "next": "d2_cook_q"
+  },
+  {
+    "id": "d2_cook_q",
+    "expr": "calm",
+    "text": "What’s best for chopping vegetables?",
+    "choices": [
+      {
+        "text": "Knife",
+        "next": "d2_cook_sys"
+      },
+      {
+        "text": "Spoon",
+        "next": "d2_cook_no"
+      },
+      {
+        "text": "Whisk",
+        "next": "d2_cook_no"
+      },
+      {
+        "text": "Scissors",
+        "next": "d2_cook_no"
+      }
+    ]
+  },
+  {
+    "id": "d2_cook_no",
+    "text": "Oh, that would take forever! Try again.",
+    "next": "d2_cook_q"
+  },
+  {
+    "id": "d2_cook_sys",
+    "who": "system",
+    "text": "Good choice! With it, you can earn more points!",
+    "auto": 2.2,
+    "next": "d2_freeze"
+  },
+  {
+    "id": "d2_freeze",
+    "expr": "calm",
+    "text": "…",
+    "sfx": "freeze",
+    "auto": 2.0,
+    "next": "d2_soup_q"
+  },
+  {
+    "id": "d2_soup_q",
+    "expr": "calm",
+    "text": "What should we put in the soup?",
+    "choices": [
+      {
+        "text": "Carrot",
+        "next": "d2_soup_ok"
+      },
+      {
+        "text": "Potato",
+        "next": "d2_soup_ok"
+      },
+      {
+        "text": "Onion",
+        "next": "d2_soup_ok"
+      },
+      {
+        "text": "Tomato",
+        "next": "d2_soup_ok"
+      }
+    ]
+  },
+  {
+    "id": "d2_soup_ok",
+    "text": "Great idea! The soup is ready, and it smells wonderful.",
+    "next": "d2_math_q"
+  },
+  {
+    "id": "d2_math_q",
+    "expr": "calm",
+    "text": "A puzzle! I had 4 pencils, and you gave me 3 more. How many do I have now?",
+    "choices": [
+      {
+        "text": "5",
+        "next": "d2_math_no"
+      },
+      {
+        "text": "6",
+        "next": "d2_math_no"
+      },
+      {
+        "text": "7",
+        "next": "d2_math_ok"
+      },
+      {
+        "text": "8",
+        "next": "d2_math_no"
+      }
+    ]
+  },
+  {
+    "id": "d2_math_no",
+    "text": "Almost! Count again.",
+    "next": "d2_math_q"
+  },
+  {
+    "id": "d2_math_ok",
+    "text": "Right! You’re the smartest dad ever!",
+    "next": "d2_draw_q"
+  },
+  {
+    "id": "d2_draw_q",
+    "expr": "smile",
+    "img": "us_paper",
+    "text": "Guess what I drew?",
+    "choices": [
+      {
+        "text": "You and me",
+        "next": "d2_draw_ok"
+      },
+      {
+        "text": "House",
+        "next": "d2_draw_no"
+      },
+      {
+        "text": "Car",
+        "next": "d2_draw_no"
+      },
+      {
+        "text": "Flower",
+        "next": "d2_draw_no"
+      }
+    ]
+  },
+  {
+    "id": "d2_draw_no",
+    "img": "us_paper",
+    "text": "No, look again.",
+    "next": "d2_draw_q"
+  },
+  {
+    "id": "d2_draw_ok",
+    "img": "us_paper",
+    "text": "Yes! It’s you and me. You’re holding my hand.",
+    "next": "d2_bye"
+  },
+  {
+    "id": "d2_bye",
+    "expr": "calm",
+    "text": "Bye, Dad! Come back tomorrow.",
+    "next": "n2_title"
+  },
+  {
+    "id": "n2_title",
+    "card": "NIGHT 2",
+    "black": 2.5,
+    "next": "n2_greet"
+  },
+  {
+    "id": "n2_greet",
+    "bg": "closet",
+    "expr": "smile",
+    "text": "Hi! It’s me, Nora. I’m glad to see you.",
+    "auto": 2.5,
+    "next": "n2_mem"
+  },
+  {
+    "id": "n2_mem",
+    "expr": "sad",
+    "text": "…I remember yesterday. You were here before.",
+    "choices": [
+      {
+        "text": "Knife",
+        "next": "n2_sys",
+        "cost": 0,
+        "sfx": "knife"
+      },
+      {
+        "text": "Boxing glove",
+        "next": "n2_sys",
+        "cost": 150,
+        "sfx": "glove"
+      },
+      {
+        "text": "Saw",
+        "next": "n2_sys",
+        "cost": 250,
+        "sfx": "saw"
+      },
+      {
+        "text": "Gun",
+        "next": "n2_sys",
+        "cost": 500,
+        "sfx": "gun"
+      }
+    ]
+  },
+  {
+    "id": "n2_sys",
+    "who": "system",
+    "text": "Excellent! With this, you can earn more points!",
+    "auto": 2.0,
+    "next": "n2_hit1"
+  },
+  {
+    "id": "n2_hit1",
+    "black": 2.0,
+    "expr": "blank",
+    "scoreAdd": 50,
+    "text": "No, no, please, I won’t tell anyone!",
+    "choices": [
+      {
+        "text": "Knife",
+        "next": "n2_hit2",
+        "cost": 0,
+        "sfx": "knife"
+      },
+      {
+        "text": "Boxing glove",
+        "next": "n2_hit2",
+        "cost": 150,
+        "sfx": "glove"
+      },
+      {
+        "text": "Saw",
+        "next": "n2_hit2",
+        "cost": 250,
+        "sfx": "saw"
+      },
+      {
+        "text": "Gun",
+        "next": "n2_hit2",
+        "cost": 500,
+        "sfx": "gun"
+      }
+    ]
+  },
+  {
+    "id": "n2_hit2",
+    "black": 2.0,
+    "expr": "blank",
+    "scoreAdd": 50,
+    "text": "Why? What did I do?!",
+    "choices": [
+      {
+        "text": "Knife",
+        "next": "n2_hit3",
+        "cost": 0,
+        "sfx": "knife"
+      },
+      {
+        "text": "Boxing glove",
+        "next": "n2_hit3",
+        "cost": 150,
+        "sfx": "glove"
+      },
+      {
+        "text": "Saw",
+        "next": "n2_hit3",
+        "cost": 250,
+        "sfx": "saw"
+      },
+      {
+        "text": "Gun",
+        "next": "n2_hit3",
+        "cost": 500,
+        "sfx": "gun"
+      }
+    ]
+  },
+  {
+    "id": "n2_hit3",
+    "black": 2.0,
+    "expr": "sad",
+    "scoreAdd": 50,
+    "text": "Dad… Daddy, please… you promised… you promised you’d come…",
+    "auto": 4.0,
+    "next": "n2_end"
+  },
+  {
+    "id": "n2_end",
+    "card": "NIGHT 2 IS OVER",
+    "black": 3.0,
+    "next": "d3_title"
+  },
+  {
+    "id": "d3_title",
+    "card": "DAY 3",
+    "black": 2.5,
+    "next": "d3_greet"
+  },
+  {
+    "id": "d3_greet",
+    "bg": "room_2",
+    "expr": "smile",
+    "text": "Hi! It’s me, Nora. I’m glad to see you. Let’s make soup!",
+    "next": "d3_cook_q"
+  },
+  {
+    "id": "d3_cook_q",
+    "expr": "calm",
+    "text": "What’s best for chopping vegetables?",
+    "choices": [
+      {
+        "text": "Knife",
+        "next": "d3_cook_sys"
+      },
+      {
+        "text": "Spoon",
+        "next": "d3_cook_no"
+      },
+      {
+        "text": "Whisk",
+        "next": "d3_cook_no"
+      },
+      {
+        "text": "Scissors",
+        "next": "d3_cook_no"
+      }
+    ]
+  },
+  {
+    "id": "d3_cook_no",
+    "text": "Oh, that would take forever! Try again.",
+    "next": "d3_cook_q"
+  },
+  {
+    "id": "d3_cook_sys",
+    "who": "system",
+    "text": "Good choice! With it, you can… can… can…",
+    "sfx": "freeze",
+    "auto": 3.0,
+    "next": "d3_soup_q"
+  },
+  {
+    "id": "d3_soup_q",
+    "expr": "calm",
+    "text": "What should we put in the soup?",
+    "choices": [
+      {
+        "text": "Carrot",
+        "next": "d3_soup_ok"
+      },
+      {
+        "text": "Potato",
+        "next": "d3_soup_ok"
+      },
+      {
+        "text": "Onion",
+        "next": "d3_soup_ok"
+      },
+      {
+        "text": "Tomato",
+        "next": "d3_soup_ok"
+      }
+    ]
+  },
+  {
+    "id": "d3_soup_ok",
+    "text": "Great idea! The soup is ready, and it smells wonderful.",
+    "next": "d3_math_q"
+  },
+  {
+    "id": "d3_math_q",
+    "expr": "calm",
+    "text": "A puzzle! I had 6 candies and ate 2. How many are left?",
+    "choices": [
+      {
+        "text": "4",
+        "next": "d3_math_ok"
+      },
+      {
+        "text": "5",
+        "next": "d3_math_no"
+      },
+      {
+        "text": "6",
+        "next": "d3_math_no"
+      },
+      {
+        "text": "8",
+        "next": "d3_math_no"
+      }
+    ]
+  },
+  {
+    "id": "d3_math_no",
+    "text": "Almost! Count again.",
+    "next": "d3_math_q"
+  },
+  {
+    "id": "d3_math_ok",
+    "text": "Right! You’re the smartest dad ever!",
+    "next": "d3_draw_q"
+  },
+  {
+    "id": "d3_draw_q",
+    "expr": "smile",
+    "img": "room_paper",
+    "text": "What did I draw?",
+    "choices": [
+      {
+        "text": "….",
+        "next": "d3_draw_ok"
+      },
+      {
+        "text": "….",
+        "next": "d3_draw_ok"
+      },
+      {
+        "text": "….",
+        "next": "d3_draw_ok"
+      },
+      {
+        "text": "….",
+        "next": "d3_draw_ok"
+      }
+    ]
+  },
+  {
+    "id": "d3_draw_ok",
+    "img": "room_paper",
+    "text": "Right! It’s… I don’t know. It just came out that way.",
+    "next": "d3_bye"
+  },
+  {
+    "id": "d3_bye",
+    "expr": "calm",
+    "text": "Bye, Dad! Come back tomorrow.",
+    "next": "n3_title"
+  },
+  {
+    "id": "n3_title",
+    "card": "NIGHT 3",
+    "black": 2.5,
+    "next": "n3_greet"
+  },
+  {
+    "id": "n3_greet",
+    "bg": "closet",
+    "expr": "blank",
+    "text": "Hi. It’s me, Nora. I’m glad to see you.",
+    "auto": 2.5,
+    "next": "n3_mem"
+  },
+  {
+    "id": "n3_mem",
+    "expr": "sad",
+    "text": "I… I tried not to remember all day. I really tried. But I remember everything.",
+    "choices": [
+      {
+        "text": "Knife",
+        "next": "n3_sys",
+        "cost": 0,
+        "sfx": "knife"
+      },
+      {
+        "text": "Boxing glove",
+        "next": "n3_sys",
+        "cost": 150,
+        "sfx": "glove"
+      },
+      {
+        "text": "Saw",
+        "next": "n3_sys",
+        "cost": 250,
+        "sfx": "saw"
+      },
+      {
+        "text": "Gun",
+        "next": "n3_sys",
+        "cost": 500,
+        "sfx": "gun"
+      }
+    ]
+  },
+  {
+    "id": "n3_sys",
+    "who": "system",
+    "text": "Excellent! With this, you can earn more points!",
+    "auto": 2.0,
+    "next": "n3_hit1"
+  },
+  {
+    "id": "n3_hit1",
+    "black": 2.0,
+    "expr": "sad",
+    "scoreAdd": 50,
+    "text": "…It hurts.",
+    "choices": [
+      {
+        "text": "Knife",
+        "next": "n3_hit2",
+        "cost": 0,
+        "sfx": "knife"
+      },
+      {
+        "text": "Boxing glove",
+        "next": "n3_hit2",
+        "cost": 150,
+        "sfx": "glove"
+      },
+      {
+        "text": "Saw",
+        "next": "n3_hit2",
+        "cost": 250,
+        "sfx": "saw"
+      },
+      {
+        "text": "Gun",
+        "next": "n3_hit2",
+        "cost": 500,
+        "sfx": "gun"
+      }
+    ]
+  },
+  {
+    "id": "n3_hit2",
+    "black": 2.0,
+    "expr": "sad",
+    "scoreAdd": 50,
+    "text": "Tell me this isn’t real. Tell me.",
+    "choices": [
+      {
+        "text": "Knife",
+        "next": "n3_hit3",
+        "cost": 0,
+        "sfx": "knife"
+      },
+      {
+        "text": "Boxing glove",
+        "next": "n3_hit3",
+        "cost": 150,
+        "sfx": "glove"
+      },
+      {
+        "text": "Saw",
+        "next": "n3_hit3",
+        "cost": 250,
+        "sfx": "saw"
+      },
+      {
+        "text": "Gun",
+        "next": "n3_hit3",
+        "cost": 500,
+        "sfx": "gun"
+      }
+    ]
+  },
+  {
+    "id": "n3_hit3",
+    "black": 2.0,
+    "expr": "blank",
+    "scoreAdd": 50,
+    "text": "Dad…",
+    "auto": 5.0,
+    "next": "n3_end"
+  },
+  {
+    "id": "n3_end",
+    "card": "NIGHT 3 IS OVER",
+    "black": 3.0,
+    "next": "d4_title"
+  },
+  {
+    "id": "d4_title",
+    "card": "DAY 4",
+    "black": 2.5,
+    "next": "d4_greet"
+  },
+  {
+    "id": "d4_greet",
+    "bg": "room_3",
+    "expr": "smile",
+    "text": "Hi! It’s me, Nora. I’m glad to see you. Let’s make soup!",
+    "next": "d4_cook_q"
+  },
+  {
+    "id": "d4_cook_q",
+    "expr": "calm",
+    "text": "What’s best for chopping vegetables?",
+    "choices": [
+      {
+        "text": "Knife",
+        "next": "d4_cook_sys"
+      },
+      {
+        "text": "Spoon",
+        "next": "d4_cook_no"
+      },
+      {
+        "text": "Whisk",
+        "next": "d4_cook_no"
+      },
+      {
+        "text": "Scissors",
+        "next": "d4_cook_no"
+      }
+    ]
+  },
+  {
+    "id": "d4_cook_no",
+    "text": "Oh, that would take forever! Try again.",
+    "next": "d4_cook_q"
+  },
+  {
+    "id": "d4_cook_sys",
+    "who": "system",
+    "text": "Good choice! With it, you can earn more points!",
+    "auto": 2.2,
+    "next": "d4_soup_q"
+  },
+  {
+    "id": "d4_soup_q",
+    "expr": "calm",
+    "text": "What should we put in the soup?",
+    "choices": [
+      {
+        "text": "Carrot",
+        "next": "d4_soup_ok"
+      },
+      {
+        "text": "Potato",
+        "next": "d4_soup_ok"
+      },
+      {
+        "text": "Onion",
+        "next": "d4_soup_ok"
+      },
+      {
+        "text": "Tomato",
+        "next": "d4_soup_ok"
+      }
+    ]
+  },
+  {
+    "id": "d4_soup_ok",
+    "text": "Great idea! The soup is ready, and it smells wonderful.",
+    "next": "d4_math_q"
+  },
+  {
+    "id": "d4_math_q",
+    "expr": "calm",
+    "text": "If the boxing glove needs 150 more points, and each knife strike earns 50 points, how many strikes are needed?",
+    "choices": [
+      {
+        "text": "2",
+        "next": "d4_math_no"
+      },
+      {
+        "text": "3",
+        "next": "d4_math_ok"
+      },
+      {
+        "text": "4",
+        "next": "d4_math_no"
+      },
+      {
+        "text": "5",
+        "next": "d4_math_no"
+      }
+    ]
+  },
+  {
+    "id": "d4_math_no",
+    "text": "No, count again.",
+    "next": "d4_math_q"
+  },
+  {
+    "id": "d4_math_ok",
+    "text": "Right! Well done, Dad!",
+    "next": "d4_draw_q",
+    "fx": "glitch"
+  },
+  {
+    "id": "d4_draw_q",
+    "expr": "smile",
+    "img": "dad_paper",
+    "text": "Guess what I drew?",
+    "choices": [
+      {
+        "text": "Dad",
+        "next": "d4_draw_ok"
+      },
+      {
+        "text": "Cat",
+        "next": "d4_draw_no"
+      },
+      {
+        "text": "House",
+        "next": "d4_draw_no"
+      },
+      {
+        "text": "Sun",
+        "next": "d4_draw_no"
+      }
+    ]
+  },
+  {
+    "id": "d4_draw_no",
+    "img": "dad_paper",
+    "text": "No, look again.",
+    "next": "d4_draw_q"
+  },
+  {
+    "id": "d4_draw_ok",
+    "img": "dad_paper",
+    "text": "Yes! It’s you, Dad. You always come.",
+    "next": "d4_bye"
+  },
+  {
+    "id": "d4_bye",
+    "expr": "calm",
+    "text": "Bye, Dad! Come back tomorrow.",
+    "next": "n4_title"
+  },
+  {
+    "id": "n4_title",
+    "card": "NIGHT 4",
+    "black": 2.5,
+    "next": "n4_greet"
+  },
+  {
+    "id": "n4_greet",
+    "bg": "closet",
+    "expr": "blank",
+    "text": "Hi. It’s me, Nora. I’m glad to see you.",
+    "auto": 2.5,
+    "next": "n4_mem"
+  },
+  {
+    "id": "n4_mem",
+    "expr": "blank",
+    "text": "I know what happens next.",
+    "choices": [
+      {
+        "text": "Knife",
+        "next": "n4_sys",
+        "cost": 0,
+        "sfx": "knife"
+      },
+      {
+        "text": "Boxing glove",
+        "next": "n4_sys",
+        "cost": 150,
+        "sfx": "glove"
+      },
+      {
+        "text": "Saw",
+        "next": "n4_sys",
+        "cost": 250,
+        "sfx": "saw"
+      },
+      {
+        "text": "Gun",
+        "next": "n4_sys",
+        "cost": 500,
+        "sfx": "gun"
+      }
+    ]
+  },
+  {
+    "id": "n4_sys",
+    "who": "system",
+    "text": "Excellent! With this, you can earn more points!",
+    "auto": 2.0,
+    "next": "n4_hit1"
+  },
+  {
+    "id": "n4_hit1",
+    "black": 2.0,
+    "expr": "blank",
+    "scoreAdd": 50,
+    "text": "…",
+    "choices": [
+      {
+        "text": "Knife",
+        "next": "n4_hit2",
+        "cost": 0,
+        "sfx": "knife"
+      },
+      {
+        "text": "Boxing glove",
+        "next": "n4_hit2",
+        "cost": 150,
+        "sfx": "glove"
+      },
+      {
+        "text": "Saw",
+        "next": "n4_hit2",
+        "cost": 250,
+        "sfx": "saw"
+      },
+      {
+        "text": "Gun",
+        "next": "n4_hit2",
+        "cost": 500,
+        "sfx": "gun"
+      }
+    ]
+  },
+  {
+    "id": "n4_hit2",
+    "black": 2.0,
+    "expr": "blank",
+    "scoreAdd": 50,
+    "text": "One… two…",
+    "choices": [
+      {
+        "text": "Knife",
+        "next": "n4_hit3",
+        "cost": 0,
+        "sfx": "knife"
+      },
+      {
+        "text": "Boxing glove",
+        "next": "n4_hit3",
+        "cost": 150,
+        "sfx": "glove"
+      },
+      {
+        "text": "Saw",
+        "next": "n4_hit3",
+        "cost": 250,
+        "sfx": "saw"
+      },
+      {
+        "text": "Gun",
+        "next": "n4_hit3",
+        "cost": 500,
+        "sfx": "gun"
+      }
+    ]
+  },
+  {
+    "id": "n4_hit3",
+    "black": 2.0,
+    "expr": "sad",
+    "scoreAdd": 50,
+    "text": "Dad, will you come tomorrow?",
+    "auto": 4.0,
+    "next": "n4_end"
+  },
+  {
+    "id": "n4_end",
+    "card": "NIGHT 4 IS OVER",
+    "black": 3.0,
+    "next": "d5_title"
+  },
+  {
+    "id": "d5_title",
+    "card": "DAY 5",
+    "black": 2.5,
+    "next": "d5_greet"
+  },
+  {
+    "id": "d5_greet",
+    "bg": "room_4",
+    "expr": "smile",
+    "fx": "flicker",
+    "sfx": "glitch",
+    "text": "Hi! It’s me, N-N-Nora. I’m glad… to see… you.",
+    "next": "d5_soup"
+  },
+  {
+    "id": "d5_soup",
+    "expr": "calm",
+    "text": "Let’s make soup!",
+    "next": "d5_cook_q"
+  },
+  {
+    "id": "d5_cook_q",
+    "expr": "calm",
+    "text": "What’s best for chopping vegetables?",
+    "choices": [
+      {
+        "text": "Knife",
+        "next": "d5_f1"
+      },
+      {
+        "text": "Spoon",
+        "next": "d5_f1"
+      },
+      {
+        "text": "Whisk",
+        "next": "d5_f1"
+      },
+      {
+        "text": "Scissors",
+        "next": "d5_f1"
+      }
+    ]
+  },
+  {
+    "id": "d5_f1",
+    "expr": "scared2",
+    "fx": "grow",
+    "who": "distort",
+    "text": "YOU KNEW!",
+    "auto": 2.2,
+    "next": "d5_f2"
+  },
+  {
+    "id": "d5_f2",
+    "who": "distort",
+    "text": "Every night you said “see you tomorrow”!",
+    "auto": 3.0,
+    "next": "d5_f3"
+  },
+  {
+    "id": "d5_f3",
+    "who": "distort",
+    "sfx": "final_scream",
+    "text": "IT HURTS! IT HURTS!",
+    "auto": 2.0,
+    "next": "d5_off"
+  },
+  {
+    "id": "d5_off",
+    "fx": "crt"
+  }
+]
